@@ -73,6 +73,20 @@ export const postType = defineType({
       ],
     }),
     defineField({
+      name: "youtubeUrl",
+      title: "YouTube video",
+      type: "url",
+      description:
+        "Optional. Paste the YouTube link (watch, youtu.be or Shorts). When set, the video is shown at the top of the post in place of the cover image; the cover is still used on cards and link previews.",
+      validation: (rule) =>
+        rule.uri({ scheme: ["https"] }).custom((value) => {
+          if (!value) return true;
+          return /^(https:\/\/)?(www\.|m\.)?(youtube\.com|youtu\.be)\//.test(value)
+            ? true
+            : "Use a youtube.com or youtu.be link";
+        }),
+    }),
+    defineField({
       name: "author",
       title: "Author",
       type: "string",

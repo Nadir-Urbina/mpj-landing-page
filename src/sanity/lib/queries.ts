@@ -29,6 +29,8 @@ export type PostCard = {
 
 export type Post = PostCard & {
   body?: PortableTextBlock[];
+  /** Optional YouTube link; shown at the top of the post instead of the cover. */
+  youtubeUrl?: string;
   /** Natural size of the cover asset, so the post hero can render uncropped. */
   coverDimensions?: { width: number; height: number };
 };
@@ -50,6 +52,7 @@ export const englishPostsQuery = `*[_type == "post" && defined(slug.current) && 
 export const postBySlugQuery = `*[_type == "post" && slug.current == $slug][0]{
   ${CARD_FIELDS},
   body,
+  youtubeUrl,
   "coverDimensions": coverImage.asset->metadata.dimensions{width, height}
 }`;
 

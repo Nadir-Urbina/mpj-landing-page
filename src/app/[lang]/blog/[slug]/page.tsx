@@ -78,6 +78,7 @@ export default async function PostPage({ params }: Props) {
   const cover = post.coverImage
     ? urlForImage(post.coverImage).width(1440).fit("max").url()
     : null;
+  const videoId = youtubeId(post.youtubeUrl);
   const coverWidth = post.coverDimensions?.width ?? 1280;
   const coverHeight = post.coverDimensions?.height ?? 640;
 
@@ -110,7 +111,18 @@ export default async function PostPage({ params }: Props) {
             {otherLanguage && t.otherLanguageNote && (
               <p className="post-lang-note" lang={lang}>{t.otherLanguageNote}</p>
             )}
-            {cover && (
+            {videoId ? (
+              <div className="article-video">
+                <iframe
+                  src={`https://www.youtube-nocookie.com/embed/${videoId}?rel=0`}
+                  title={post.title}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                  loading="eager"
+                />
+              </div>
+            ) : cover && (
               <div className="article-cover">
                 <Image
                   src={cover}
@@ -135,4 +147,25 @@ export default async function PostPage({ params }: Props) {
       <ScrollReveal />
     </div>
   );
+}
+
+/** The 11-character video id from a youtube.com/watch, youtu.be, embed or Shorts link. */
+function youtubeId(url?: string): string | null {
+  if (!url) return null;
+  try {
+    const u = new URL(url);
+    const host = u.hostname.replace(/^(www\.|m\.)/, "");
+    let id: string | null = null;
+    if (host === "youtu.be") id = u.pathname.slice(1);
+    else if (host === "youtube.com" || host === "youtube-nocookie.com") {
+      id = u.searchParams.get("v");
+      if (!id) {
+        const m = u.pathname.match(/^\/(embed|shorts|live)\/([^/?#]+)/);
+        id = m ? m[2] : null;
+      }
+    }
+    return id && /^[A-Za-z0-9_-]{11}$/.test(id) ? id : null;
+  } catch {
+    return null;
+  }
 }
