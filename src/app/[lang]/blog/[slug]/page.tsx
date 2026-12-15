@@ -20,6 +20,9 @@ import { localePath, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 
 export const revalidate = 60;
+// Posts published after the last deploy render on their first visit (then are
+// cached and refreshed every 60s), so new posts never need a redeploy.
+export const dynamicParams = true;
 
 type Props = { params: Promise<{ lang: Locale; slug: string }> };
 
