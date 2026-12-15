@@ -743,6 +743,8 @@ section { position: relative; }
   gap: 22px;
   margin-top: var(--stack-gap);
 }
+/* The blog index has no section heading above the grid. */
+.blog-grid:first-child { margin-top: 0; }
 .blog-card {
   background: #fff;
   border: 1px solid var(--edge);
