@@ -69,9 +69,19 @@
 
   --mpj-container: 1160px;
   --radius: 18px;
-  --shadow-sm: 0 1px 2px rgba(14,31,69,0.06), 0 4px 14px rgba(14,31,69,0.05);
-  --shadow-md: 0 8px 30px rgba(14,31,69,0.10), 0 2px 8px rgba(14,31,69,0.06);
+  --shadow-sm: 0 1px 2px rgba(14,31,69,0.06), 0 6px 20px rgba(14,31,69,0.07);
+  --shadow-md: 0 14px 36px rgba(14,31,69,0.12), 0 3px 10px rgba(14,31,69,0.07);
   --shadow-lg: 0 30px 70px rgba(11,26,60,0.30);
+  /* Raised media (post covers, video) sitting over the navy hero */
+  --shadow-float: 0 28px 60px rgba(11,26,60,0.28), 0 6px 18px rgba(11,26,60,0.14);
+  /* Hairline card edge that reads on white and on tinted sections */
+  --edge: rgba(14,31,69,0.07);
+
+  /* Vertical rhythm. The fixed header is ~76px tall, so heroes start just
+     below it instead of leaving an empty navy band. */
+  --section-y: clamp(56px, 8vw, 112px);
+  --hero-top: clamp(104px, 9vw, 124px);
+  --stack-gap: clamp(36px, 5vw, 56px);
 }
 
 html {
@@ -123,7 +133,7 @@ section { position: relative; }
 .mpj h1, .mpj h2, .mpj h3 { letter-spacing: -0.022em; line-height: 1.08; font-weight: 600; }
 .serif { font-family: var(--serif); }
 
-.section-pad { padding: clamp(76px, 10vw, 132px) 0; }
+.section-pad { padding: var(--section-y) 0; }
 
 .section-head { max-width: 640px; }
 .section-head h2 {
@@ -320,9 +330,16 @@ section { position: relative; }
     radial-gradient(900px 500px at 8% 110%, rgba(176,127,60,0.16), transparent 55%),
     linear-gradient(170deg, var(--navy-900), var(--navy-950));
   color: #fff;
-  padding-top: 150px;
-  padding-bottom: clamp(70px, 9vw, 120px);
+  padding-top: calc(var(--hero-top) + 10px);
+  padding-bottom: clamp(56px, 8vw, 112px);
   overflow: hidden;
+}
+/* Soft gold horizon line where the navy heroes meet the page */
+.hero::after, .page-hero::after {
+  content: "";
+  position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(236,202,148,0.38), transparent);
+  pointer-events: none;
 }
 .hero::before {
   content: "";
@@ -460,7 +477,7 @@ section { position: relative; }
   font-weight: 400;
 }
 .problem-close {
-  margin-top: 54px;
+  margin-top: var(--stack-gap);
   text-align: center;
 }
 .problem-close span {
@@ -473,17 +490,18 @@ section { position: relative; }
 /* ============================================================
    Features
    ============================================================ */
-.features { background: var(--paper); }
+.features { background: linear-gradient(180deg, var(--paper), #f6f8fc); }
 .features-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 22px;
-  margin-top: 56px;
+  margin-top: var(--stack-gap);
 }
 .feature-card {
-  background: var(--paper);
+  background: linear-gradient(180deg, #fff, #fbfcfe);
   border: 1px solid var(--line);
   border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
   padding: 34px 32px;
   transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
 }
@@ -522,11 +540,17 @@ section { position: relative; }
 /* ============================================================
    Social proof
    ============================================================ */
-.reviews { background: var(--cream); overflow: hidden; }
+.reviews {
+  background:
+    radial-gradient(800px 360px at 50% 0%, rgba(216,162,91,0.14), transparent 70%),
+    var(--cream);
+  overflow: hidden;
+}
 
 /* Right-to-left auto-scrolling marquee */
 .reviews-marquee {
-  margin-top: 52px;
+  margin-top: var(--stack-gap);
+  padding: 10px 0 26px;
   overflow: hidden;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
           mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
@@ -550,6 +574,7 @@ section { position: relative; }
 
 .review-card {
   background: #fff;
+  border: 1px solid var(--edge);
   border-radius: var(--radius);
   padding: 32px 30px;
   box-shadow: var(--shadow-sm);
@@ -622,19 +647,24 @@ section { position: relative; }
 /* ============================================================
    Pricing
    ============================================================ */
-.pricing { background: var(--paper); }
+.pricing {
+  background:
+    radial-gradient(700px 360px at 50% 18%, rgba(37,99,235,0.06), transparent 70%),
+    var(--paper);
+}
 .pricing-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 24px;
   max-width: 880px;
-  margin: 56px auto 0;
+  margin: var(--stack-gap) auto 0;
 }
 .price-card {
   border: 1px solid var(--line);
   border-radius: 22px;
   padding: 38px 34px;
   background: var(--paper);
+  box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
   transition: transform .22s ease, box-shadow .22s ease;
@@ -706,15 +736,16 @@ section { position: relative; }
 /* ============================================================
    Blog teaser
    ============================================================ */
-.blog { background: var(--mist); }
+.blog { background: linear-gradient(180deg, var(--mist), #f7f9fc); }
 .blog-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 22px;
-  margin-top: 52px;
+  margin-top: var(--stack-gap);
 }
 .blog-card {
   background: #fff;
+  border: 1px solid var(--edge);
   border-radius: var(--radius);
   overflow: hidden;
   box-shadow: var(--shadow-sm);
@@ -897,7 +928,7 @@ section { position: relative; }
 .final-cta .sub { margin-top: 18px; font-size: 1.18rem; color: rgba(255,255,255,0.78); }
 .final-cta .store-row { justify-content: center; margin-top: 32px; }
 .scripture {
-  margin-top: 50px;
+  margin-top: var(--stack-gap);
   padding-top: 34px;
   border-top: 1px solid rgba(255,255,255,0.14);
 }
@@ -1003,10 +1034,11 @@ section { position: relative; }
 .page-hero {
   background:
     radial-gradient(900px 500px at 72% -20%, rgba(37,99,235,0.28), transparent 60%),
+    radial-gradient(700px 380px at 4% 115%, rgba(176,127,60,0.16), transparent 60%),
     linear-gradient(170deg, var(--navy-900), var(--navy-950));
   color: #fff;
-  padding-top: 150px;
-  padding-bottom: clamp(48px, 7vw, 84px);
+  padding-top: var(--hero-top);
+  padding-bottom: clamp(40px, 6vw, 72px);
   overflow: hidden;
 }
 .page-hero::before {
@@ -1037,7 +1069,7 @@ section { position: relative; }
 .back-link {
   display: inline-flex; align-items: center; gap: 6px;
   color: var(--gold-soft); font-weight: 600; font-size: 0.92rem;
-  margin-bottom: 18px; transition: gap .2s ease;
+  margin-bottom: 14px; transition: gap .2s ease;
 }
 .back-link:hover { gap: 11px; }
 .post-meta {
@@ -1050,6 +1082,22 @@ section { position: relative; }
 .article-cover { margin-bottom: 34px; }
 .article-cover img { width: 100%; height: auto; border-radius: var(--radius); }
 .article-video { position: relative; aspect-ratio: 16 / 9; margin-bottom: 34px; border-radius: var(--radius); overflow: hidden; background: #000; }
+
+/* When a post has a cover or video, it rises into the navy hero: the hero
+   keeps room for it below the date, and the white section starts flush. */
+.mpj { --media-lift: clamp(56px, 9vw, 112px); }
+.post-hero.has-media { padding-bottom: calc(var(--media-lift) + clamp(24px, 3.5vw, 40px)); }
+.article-wrap.has-media { padding-top: 0; }
+.article-wrap.has-media .article-cover,
+.article-wrap.has-media .article-video {
+  position: relative; z-index: 2;
+  margin-top: calc(-1 * var(--media-lift));
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-float);
+}
+.article-wrap.has-media .article-cover img {
+  outline: 1px solid rgba(255,255,255,0.10); outline-offset: -1px;
+}
 .article-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .article-lead {
   font-family: var(--serif);
@@ -1156,6 +1204,7 @@ section { position: relative; }
   background: #fff;
   border: 1px solid var(--line);
   border-radius: var(--radius);
+  box-shadow: 0 1px 2px rgba(14,31,69,0.04), 0 4px 14px rgba(14,31,69,0.04);
   margin-bottom: 12px;
   overflow: hidden;
 }

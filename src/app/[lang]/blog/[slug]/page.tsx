@@ -84,12 +84,14 @@ export default async function PostPage({ params }: Props) {
   const videoId = youtubeId(post.youtubeUrl);
   const coverWidth = post.coverDimensions?.width ?? 1280;
   const coverHeight = post.coverDimensions?.height ?? 640;
+  // A cover or video rises into the hero (see .has-media in globals.css).
+  const media = videoId || cover ? " has-media" : "";
 
   return (
     <div className="mpj">
       <Header locale={lang} />
 
-      <section className="page-hero">
+      <section className={`page-hero post-hero${media}`}>
         <div className="mpj-container">
           <Link href={localePath(lang, "/blog")} className="back-link">
             {t.back}
@@ -108,12 +110,9 @@ export default async function PostPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="article-wrap section-pad">
+      <section className={`article-wrap section-pad${media}`}>
         <div className="mpj-container">
           <article className="article" lang={otherLanguage ? post.language : undefined}>
-            {otherLanguage && t.otherLanguageNote && (
-              <p className="post-lang-note" lang={lang}>{t.otherLanguageNote}</p>
-            )}
             {videoId ? (
               <div className="article-video">
                 <iframe
@@ -136,6 +135,9 @@ export default async function PostPage({ params }: Props) {
                   priority
                 />
               </div>
+            )}
+            {otherLanguage && t.otherLanguageNote && (
+              <p className="post-lang-note" lang={lang}>{t.otherLanguageNote}</p>
             )}
             {post.excerpt && <p className="article-lead">{post.excerpt}</p>}
             {post.body && (
