@@ -24,9 +24,10 @@ const spectral = Spectral({
   style: ["normal", "italic"],
 });
 
-// Only /en (served at the unprefixed URLs) and /es exist; anything else 404s.
-export const dynamicParams = false;
-
+// Only /en (served at the unprefixed URLs) and /es exist; anything else 404s
+// via the isLocale check in RootLayout below. Don't add `dynamicParams = false`
+// here: Next applies it to every child route, so blog posts published in Sanity
+// after a deploy would 404 until the next deploy.
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
 }
