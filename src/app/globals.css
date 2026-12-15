@@ -1089,7 +1089,9 @@ section { position: relative; }
    keeps room for it below the date, and the white section starts flush. */
 .mpj { --media-lift: clamp(56px, 9vw, 112px); }
 .post-hero.has-media { padding-bottom: calc(var(--media-lift) + clamp(24px, 3.5vw, 40px)); }
-.article-wrap.has-media { padding-top: 0; }
+/* flow-root keeps the cover's negative margin from collapsing through the
+   section (which would drag the white background up over the hero). */
+.article-wrap.has-media { padding-top: 0; display: flow-root; }
 .article-wrap.has-media .article-cover,
 .article-wrap.has-media .article-video {
   position: relative; z-index: 2;
