@@ -11,6 +11,12 @@ import { RichText, type Rich } from "@/app/components/RichText";
 import { localePath, ogLocale, pageAlternates, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 
+// Only /en and /es exist. Unknown first path parts (bots asking for /ads.txt,
+// /manifest.json and the like) get a plain 404 instead of rendering this page
+// with no dictionary. Kept per page, not in [lang]/layout.tsx, because there it
+// would also stop blog posts published after a deploy from loading.
+export const dynamicParams = false;
+
 const PATH = "/features/remembrance-moments";
 
 type Block = { h2: Rich } | { p: Rich } | { quote: string; cite: string };
