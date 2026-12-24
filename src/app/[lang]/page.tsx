@@ -13,6 +13,12 @@ import Footer from '@/app/components/Footer';
 import ScrollReveal from '@/app/components/ScrollReveal';
 import { pageAlternates, type Locale } from '@/i18n/config';
 
+// Only /en and /es exist. Unknown first path parts (bots asking for /ads.txt,
+// /manifest.json and the like) get a plain 404 instead of rendering this page
+// with no dictionary. Kept per page, not in [lang]/layout.tsx, because there it
+// would also stop blog posts published after a deploy from loading.
+export const dynamicParams = false;
+
 type Props = { params: Promise<{ lang: Locale }> };
 
 // Self-referencing canonical: without it, campaign URLs carrying ?utm_* params

@@ -16,7 +16,7 @@ import {
   postSlugsQuery,
   type Post,
 } from "@/sanity/lib/queries";
-import { localePath, type Locale } from "@/i18n/config";
+import { isLocale, localePath, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 
 export const revalidate = 60;
@@ -43,6 +43,9 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang, slug } = await params;
+  // This route accepts any first path part so new posts load without a
+  // deploy, so unknown languages are turned away here instead.
+  if (!isLocale(lang)) notFound();
   const post = await sanityFetch<Post | null>(postBySlugQuery, { slug }, null);
   if (!post) return { title: getDictionary(lang).blog.notFound };
 
@@ -69,6 +72,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function PostPage({ params }: Props) {
   const { lang, slug } = await params;
+  if (!isLocale(lang)) notFound();
   const t = getDictionary(lang).blog;
   const post = await sanityFetch<Post | null>(postBySlugQuery, { slug }, null);
 
